@@ -1,0 +1,9 @@
+{
+  "name": "Evening Eats",
+  "short_name": "Evening Eats",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#1c2b24",
+  "theme_color": "#1c2b24",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}
