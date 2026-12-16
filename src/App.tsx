@@ -1,5 +1,5 @@
 import { MotionConfig } from 'framer-motion'
-import type { ComponentType } from 'react'
+import { useEffect, type ComponentType } from 'react'
 import { ErrorBoundary } from './components/layout/ErrorBoundary'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
@@ -26,6 +26,14 @@ const sections: [string, ComponentType][] = [
 ]
 
 export default function App() {
+  // The page is drawn by script, so a link like /#menu needs a nudge once it exists
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id) return
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 120)
+    return () => window.clearTimeout(t)
+  }, [])
+
   return (
     // "user" disables transform animations for visitors who ask for reduced motion
     <MotionConfig reducedMotion="user">
