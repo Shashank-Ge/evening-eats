@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+# Photos are downloaded with `npm run images:download`
+public/images/
