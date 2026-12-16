@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>%SITE_TITLE%</title>
+    <meta name="claude:search" content="Evening Eats is a concept one-page website for a fictional contemporary restaurant, made as a portfolio demo: a cinematic hero, brand story, signature dishes, a filterable menu with INR prices, a photo gallery, chef's specials, a demo reservation form, sample reviews and contact details. Bottle green, ivory and antique brass with Cormorant Garamond headlines, styled like a boutique hospitality brand." />
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <meta name="robots" content="%SITE_ROBOTS%" />
+    <meta name="theme-color" content="#1c2b24" />
+    <link rel="canonical" href="%SITE_URL%/" />
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:site_name" content="Evening Eats" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta property="og:description" content="%SITE_DESCRIPTION%" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A chef pours sauce over a plated dish at Evening Eats" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%SITE_TITLE%" />
+    <meta name="twitter:description" content="%SITE_DESCRIPTION%" />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.jpg" />
+
+    <!-- Start the hero photo early -->
+    %HERO_PRELOAD%
+
+    <!-- Restaurant structured data (generated from src/data/site.ts) -->
+    <script type="application/ld+json">%SITE_JSONLD%</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding:2rem;font-family:Georgia,serif;background:#1c2b24;color:#f3efe6;min-height:100vh">
+        <h1>Evening Eats</h1>
+        <p>Good Food. Better Evenings. Please enable JavaScript to view the menu and reserve a table.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
