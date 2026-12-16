@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts (no third-party font requests) */
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource-variable/manrope/wght.css';
+
+/* ---------- Design tokens ---------- */
+@theme {
+  /* Bottle green, ivory and antique brass, with a wine accent */
+  --color-forest: #1c2b24;
+  --color-forest-soft: #273a31;
+  --color-forest-deep: #121d18;
+  --color-cream: #f3efe6;
+  --color-cream-deep: #e7e1d3;
+  --color-paper: #f8f6f0;
+  --color-brass: #8a6a2d;
+  --color-brass-deep: #6e5322;
+  --color-brass-soft: #cdae6e;
+  --color-wine: #5c2430;
+  --color-wine-soft: #b07a84;
+  --color-ink: #1e2421;
+  --color-stone: #5f655f;
+  --color-open: #9cc79a;
+  --color-veg: #3f7a3a;
+  --color-nonveg: #9b2f23;
+
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale (fluid) */
+  --text-display: clamp(3.25rem, 1.6rem + 7vw, 8.5rem);
+  --text-display--line-height: 0.92;
+  --text-h1: clamp(2.6rem, 1.6rem + 4.2vw, 5.5rem);
+  --text-h1--line-height: 0.98;
+  --text-h2: clamp(2.1rem, 1.5rem + 2.4vw, 3.6rem);
+  --text-h2--line-height: 1.04;
+  --text-h3: clamp(1.55rem, 1.3rem + 0.9vw, 2.1rem);
+  --text-h3--line-height: 1.12;
+  --text-eyebrow: 0.72rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.28em;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-soft: 0 1px 2px rgb(18 29 24 / 0.06), 0 12px 40px -12px rgb(18 29 24 / 0.22);
+  --shadow-lift: 0 30px 60px -25px rgb(12 20 16 / 0.55);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-cream);
+  }
+  section[id] {
+    scroll-margin-top: 6.5rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12 xl:px-16;
+  }
+  .eyebrow {
+    @apply font-sans text-eyebrow font-semibold uppercase;
+  }
+  .rule {
+    @apply h-px w-full bg-current opacity-20;
+  }
+  .serif-italic {
+    @apply font-serif italic;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden px-7 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-500 ease-editorial;
+  }
+  .btn > span {
+    @apply relative z-10;
+  }
+  .btn::before {
+    content: '';
+    @apply absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-editorial;
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    @apply scale-y-100;
+  }
+  .btn-primary {
+    @apply bg-brass-soft text-forest-deep;
+  }
+  .btn-primary::before {
+    @apply bg-cream;
+  }
+  .btn-outline-light {
+    @apply border border-cream/50 text-cream;
+  }
+  .btn-outline-light::before {
+    @apply bg-cream;
+  }
+  .btn-outline-light:hover,
+  .btn-outline-light:focus-visible {
+    @apply text-forest;
+  }
+  .btn-outline-dark {
+    @apply border border-forest/40 text-forest;
+  }
+  .btn-outline-dark::before {
+    @apply bg-forest;
+  }
+  .btn-outline-dark:hover,
+  .btn-outline-dark:focus-visible {
+    @apply text-cream;
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+
+  /* Underline link */
+  .link-line {
+    @apply relative inline-flex items-center gap-2;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-editorial);
+  }
+  .link-line:hover,
+  .link-line:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Form fields */
+  .field-label {
+    @apply mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-cream/70;
+  }
+  .field {
+    @apply block min-h-12 w-full border-0 border-b border-cream/30 bg-transparent px-0 py-2.5 text-base text-cream placeholder:text-cream/35 transition-colors duration-300 focus:border-brass-soft focus:outline-none;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-brass-soft;
+  }
+  .field-error {
+    @apply mt-2 text-sm text-brass-soft;
+  }
+
+  /* Diet marks, styled after the FSSAI veg / non-veg symbols */
+  .diet-mark {
+    @apply inline-flex size-3.5 shrink-0 items-center justify-center border-[1.5px];
+  }
+  .diet-mark::after {
+    content: '';
+    @apply size-1.5 rounded-full bg-current;
+  }
+
+  /* Paper grain over dark sections */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+}
+
+/* ---------- Utilities ---------- */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(200%); }
+}
