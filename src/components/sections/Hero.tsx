@@ -5,6 +5,7 @@ import { photos } from '../../data/images'
 import { useOpenStatus } from '../../hooks/useOpenStatus'
 import { groupedHours } from '../../lib/hours'
 import { ease } from '../../lib/motion'
+import { introDelay } from '../layout/Intro'
 import { SmartImage } from '../ui/SmartImage'
 import { SplitHeading } from '../ui/SplitHeading'
 
@@ -24,7 +25,7 @@ export function Hero() {
           className="absolute inset-0"
           initial={{ scale: reduce ? 1 : 1.12 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 2.6, ease }}
+          transition={{ duration: 2.8, ease, delay: introDelay * 0.6 }}
         >
           <SmartImage photo={photos.hero} sizes="100vw" priority className="h-full w-full" />
         </motion.div>
@@ -33,6 +34,14 @@ export function Hero() {
       {/* Tonal overlays keep type legible without flattening the photo */}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/45 to-forest-deep/30" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-forest-deep/80 via-forest-deep/25 to-transparent" />
+      {/* Hairline gold frame, as on a printed menu card */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-3 bottom-3 top-[7.4rem] z-[5] border border-brass-soft/25 sm:inset-x-5 sm:bottom-5"
+        initial={{ opacity: 0, scale: 1.02 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.6, ease, delay: introDelay + 0.6 }}
+      />
 
       <motion.div style={{ opacity: fade }} className="container-x relative z-10 pb-10 pt-40 sm:pb-14 lg:pb-16">
         <div className="grid items-end gap-10 lg:grid-cols-12">
@@ -41,7 +50,7 @@ export function Hero() {
               className="eyebrow mb-6 flex items-center gap-4 text-cream/80 sm:mb-8"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease, delay: 0.3 }}
+              transition={{ duration: 0.9, ease, delay: introDelay + 0.3 }}
             >
               <span aria-hidden className="h-px w-10 bg-brass-soft" />
               {hero.eyebrow}
@@ -50,17 +59,17 @@ export function Hero() {
             <SplitHeading
               as="h1"
               immediate
-              delay={0.45}
+              delay={introDelay + 0.45}
               lines={hero.headline}
               italicLine={1}
-              className="font-serif text-display font-normal tracking-[-0.015em] text-cream [&_.italic]:text-brass-soft"
+              className="font-serif text-display font-light tracking-[-0.015em] text-cream"
             />
 
             <motion.p
               className="mt-7 max-w-md text-[1.02rem] leading-relaxed text-cream/80 sm:mt-9 sm:text-lg"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease, delay: 1.1 }}
+              transition={{ duration: 1, ease, delay: introDelay + 1.1 }}
             >
               {hero.body}
             </motion.p>
@@ -69,7 +78,7 @@ export function Hero() {
               className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease, delay: 1.25 }}
+              transition={{ duration: 1, ease, delay: introDelay + 1.25 }}
             >
               <a href="#reservations" className="btn btn-primary">
                 <span>Reserve Your Table</span>
@@ -85,7 +94,7 @@ export function Hero() {
             className="hidden border-l border-cream/20 pl-8 lg:col-span-3 lg:col-start-10 lg:block"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, delay: 1.5 }}
+            transition={{ duration: 1.2, delay: introDelay + 1.5 }}
           >
             <p className="mb-4 inline-flex items-center gap-2.5 text-sm text-cream">
               <span className="relative flex size-2">
@@ -110,7 +119,7 @@ export function Hero() {
             <span className={`size-1.5 rounded-full ${status.open ? 'bg-open' : 'bg-brass-soft'}`} />
             <span className="text-sm">{status.label}</span>
           </p>
-          <p className="hidden lg:block">Seasonal kitchen · Cocktail bar · Private dining</p>
+          <p className="hidden lg:block">Forty covers · One seating a night · The chef’s counter</p>
           <a href="#story" className="group inline-flex items-center gap-3 text-cream/70 hover:text-cream" aria-label="Scroll to our story">
             <span className="hidden sm:inline">Scroll</span>
             <span className="relative block h-10 w-px overflow-hidden bg-cream/20">

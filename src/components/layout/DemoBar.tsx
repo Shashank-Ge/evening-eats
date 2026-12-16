@@ -14,24 +14,24 @@ export function DemoBar() {
 
   return (
     <>
-      <div className="bg-brass-soft text-forest-deep">
-        <div className="container-x flex min-h-8 items-center justify-between gap-4 py-1 text-[0.72rem] sm:text-[0.78rem]">
-          <p className="flex min-w-0 items-center gap-2.5">
-            <span className="shrink-0 bg-forest-deep px-1.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-brass-soft">Demo</span>
-            <span className="truncate">
-              <span className="sm:hidden">Concept site · fictional restaurant</span>
+      <div className="border-b border-brass-soft/15 bg-forest-deep text-cream/70">
+        <div className="container-x flex min-h-8 items-center justify-between gap-4 py-1 text-[0.7rem] sm:text-[0.74rem]">
+          <p className="flex min-w-0 items-center gap-3">
+            <span className="shrink-0 border border-brass-soft/50 px-1.5 py-px text-[0.58rem] font-semibold uppercase tracking-[0.22em] text-brass-soft">Concept</span>
+            <span className="truncate tracking-[0.02em]">
+              <span className="sm:hidden">Fictional restaurant · portfolio</span>
               <span className="hidden sm:inline">
-                Concept website for a fictional restaurant. Designed and built by {site.demo.author} as a portfolio project.
+                Evening Eats is a fictional restaurant. A portfolio concept, designed and built by {site.demo.author}.
               </span>
             </span>
           </p>
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="link-line shrink-0 py-1 font-semibold"
+            className="link-line shrink-0 py-1 text-brass-soft"
             aria-haspopup="dialog"
           >
-            About this demo
+            About this concept
           </button>
         </div>
       </div>
@@ -97,7 +97,7 @@ function DemoDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
             transition={{ duration: 0.5, ease }}
           >
             <div className="flex items-start justify-between gap-6">
-              <p className="eyebrow text-brass-soft">Portfolio demo</p>
+              <p className="eyebrow text-brass-soft">Portfolio concept</p>
               <button ref={closeRef} type="button" onClick={onClose} className="-mr-2 -mt-2 flex size-11 items-center justify-center text-cream/70 hover:text-cream" aria-label="Close">
                 <span aria-hidden className="relative block size-4">
                   <span className="absolute left-0 top-1/2 h-px w-4 rotate-45 bg-current" />
@@ -106,7 +106,7 @@ function DemoDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
               </button>
             </div>
             <h2 id="demo-title" className="mt-3 font-serif text-h3">
-              Evening Eats is <span className="italic text-brass-soft">not a real restaurant.</span>
+              Evening Eats is <span className="accent-word italic">not a real restaurant.</span>
             </h2>
             <p className="mt-4 text-cream/75">This site is a concept designed and built by {author}.</p>
             <dl className="mt-8 divide-y divide-cream/10 border-y border-cream/10">

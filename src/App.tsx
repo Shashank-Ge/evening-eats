@@ -3,6 +3,7 @@ import { useEffect, type ComponentType } from 'react'
 import { ErrorBoundary } from './components/layout/ErrorBoundary'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
+import { Intro } from './components/layout/Intro'
 import { Contact } from './components/sections/Contact'
 import { Experience } from './components/sections/Experience'
 import { Hero } from './components/sections/Hero'
@@ -37,6 +38,7 @@ export default function App() {
   return (
     // "user" disables transform animations for visitors who ask for reduced motion
     <MotionConfig reducedMotion="user">
+      <Intro />
       <Header />
       <main id="main">
         {sections.map(([name, Section]) => (

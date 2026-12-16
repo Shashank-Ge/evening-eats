@@ -117,8 +117,8 @@ scripts/download-images.mjs
 
 ## Design system
 
-Colours (`src/styles/index.css`, `@theme`): Bottle Green `#1C2B24` (with deeper and softer tints), Ivory `#F3EFE6`, Antique Brass `#CDAE6E` on dark and `#8A6A2D` on light, Wine `#5C2430` for the Chef's Specials band, Ink `#1E2421` for text.
+Colours (`src/styles/index.css`, `@theme`): near-black Evergreen `#0F1814` (with `#080D0B` and `#18231E` tints), Bone `#F2ECDF` for the light sections, Champagne Gold `#C9A96A` (with a metallic gradient on accent words and the primary button), Oxblood `#2C0F16` for the Chef's Specials band, Ivory `#EEE6D6` for text on dark.
 
 Type: Cormorant Garamond for headings and italic highlights, Manrope for body text. Both are self-hosted through Fontsource, so no requests go to Google Fonts.
 
-Motion respects the visitor's reduced-motion setting.
+A short opening curtain (monogram drawn in gold) plays once per browser session and can be skipped with a click or key. All motion respects the visitor's reduced-motion setting.

@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
 /* Self-hosted fonts (no third-party font requests) */
+@import '@fontsource/cormorant-garamond/latin-300.css';
+@import '@fontsource/cormorant-garamond/latin-300-italic.css';
 @import '@fontsource/cormorant-garamond/latin-400.css';
 @import '@fontsource/cormorant-garamond/latin-500.css';
 @import '@fontsource/cormorant-garamond/latin-600.css';
@@ -10,20 +12,21 @@
 
 /* ---------- Design tokens ---------- */
 @theme {
-  /* Bottle green, ivory and antique brass, with a wine accent */
-  --color-forest: #1c2b24;
-  --color-forest-soft: #273a31;
-  --color-forest-deep: #121d18;
-  --color-cream: #f3efe6;
-  --color-cream-deep: #e7e1d3;
-  --color-paper: #f8f6f0;
-  --color-brass: #8a6a2d;
-  --color-brass-deep: #6e5322;
-  --color-brass-soft: #cdae6e;
-  --color-wine: #5c2430;
-  --color-wine-soft: #b07a84;
-  --color-ink: #1e2421;
-  --color-stone: #5f655f;
+  /* Near-black evergreen, warm bone and champagne gold, with an oxblood accent */
+  --color-forest: #0f1814;
+  --color-forest-soft: #18231e;
+  --color-forest-deep: #080d0b;
+  --color-cream: #eee6d6;
+  --color-cream-deep: #e4dac6;
+  --color-paper: #f2ecdf;
+  --color-brass: #7f6127;
+  --color-brass-deep: #5f481c;
+  --color-brass-soft: #c9a96a;
+  --color-gold-light: #e8d3a2;
+  --color-wine: #2c0f16;
+  --color-wine-soft: #a8707a;
+  --color-ink: #161b18;
+  --color-stone: #5d5a50;
   --color-open: #9cc79a;
   --color-veg: #3f7a3a;
   --color-nonveg: #9b2f23;
@@ -114,13 +117,21 @@
     @apply scale-y-100;
   }
   .btn-primary {
-    @apply bg-brass-soft text-forest-deep;
+    @apply text-forest-deep;
+    background-image: linear-gradient(115deg, #b38f54 0%, #e6cf9c 46%, #c4a265 64%, #a9874c 100%);
+    background-size: 200% 100%;
+    background-position: 0% 0%;
+    transition: background-position 0.9s var(--ease-editorial), color 0.5s;
   }
   .btn-primary::before {
-    @apply bg-cream;
+    display: none;
+  }
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background-position: 100% 0%;
   }
   .btn-outline-light {
-    @apply border border-cream/50 text-cream;
+    @apply border border-brass-soft/45 text-cream;
   }
   .btn-outline-light::before {
     @apply bg-cream;
@@ -195,6 +206,37 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     mix-blend-mode: overlay;
   }
+}
+
+/* Champagne-gold lettering for the italic accent words in headings */
+.accent-word {
+  background-image: var(--accent-grad, linear-gradient(100deg, #b08c50 0%, #ead5a5 38%, #c6a466 58%, #e2c993 82%, #b08c50 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* On the light bone sections the gold is deepened so it stays readable */
+.on-bone {
+  --accent-grad: linear-gradient(100deg, #6f5221 0%, #9c7a3a 45%, #6f5221 100%);
+}
+
+/* Thin gold rule with a small diamond at its centre */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--color-brass-soft);
+}
+.ornament::before,
+.ornament::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: 0.45;
+}
+.ornament::after {
+  background: linear-gradient(90deg, currentColor, transparent);
 }
 
 /* ---------- Utilities ---------- */

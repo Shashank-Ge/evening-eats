@@ -25,19 +25,19 @@ export function Experience() {
   const [open, setOpen] = useState<number | null>(null)
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="bg-cream-deep py-24 sm:py-32 lg:py-40">
-      <div className="container-x">
+    <section id="experience" aria-labelledby="experience-title" className="grain relative bg-forest py-24 sm:py-32 lg:py-40">
+      <div className="container-x relative z-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <SectionIntro index="04" eyebrow="The Experience" className="lg:col-span-7">
+          <SectionIntro index="IV" eyebrow="The Experience" className="lg:col-span-7" tone="dark">
             <SplitHeading
               id="experience-title"
               lines={['Low light,', 'long tables, no rush.']}
               italicLine={1}
-              className="mt-8 font-serif text-h1 font-normal text-forest [&_.italic]:text-brass"
+              className="mt-8 font-serif text-h1 font-light text-cream"
             />
           </SectionIntro>
           <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-9">
-            <p className="text-ink/75">
+            <p className="text-cream/65">
               A dining room of warm timber and candlelight, an open kitchen you can watch from the counter, and a lounge for the drink before or the one after.
             </p>
           </Reveal>

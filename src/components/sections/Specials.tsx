@@ -19,12 +19,12 @@ export function Specials() {
       <div className="container-x relative z-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <SectionIntro index="05" eyebrow={`${specials.eyebrow} · ${specials.season}`} tone="wine">
+            <SectionIntro index="V" eyebrow={`${specials.eyebrow} · ${specials.season}`} tone="wine">
               <SplitHeading
                 id="specials-title"
                 lines={['Cooked for the season,', 'gone when it ends.']}
                 italicLine={1}
-                className="mt-8 font-serif text-h2 font-normal [&_.italic]:text-cream"
+                className="mt-8 font-serif text-h2 font-light"
               />
             </SectionIntro>
             <Reveal delay={0.1}>

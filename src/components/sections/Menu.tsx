@@ -30,15 +30,15 @@ export function Menu() {
   }
 
   return (
-    <section id="menu" aria-labelledby="menu-title" className="relative bg-paper py-24 sm:py-32 lg:py-40">
+    <section id="menu" aria-labelledby="menu-title" className="on-bone relative bg-paper py-24 sm:py-32 lg:py-40">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <SectionIntro index="03" eyebrow="The Menu" className="lg:col-span-7">
+          <SectionIntro index="III" eyebrow="The Menu" className="lg:col-span-7">
             <SplitHeading
               id="menu-title"
               lines={['An evening,', 'course by course.']}
               italicLine={1}
-              className="mt-8 font-serif text-h1 font-normal text-forest [&_.italic]:text-brass"
+              className="mt-8 font-serif text-h1 font-light text-forest"
             />
           </SectionIntro>
           <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-9">

@@ -21,7 +21,7 @@ export function Testimonials() {
     <section
       aria-labelledby="testimonials-title"
       aria-roledescription="carousel"
-      id="testimonials" data-nav="reservations" className="relative bg-cream py-24 sm:py-32 lg:py-40"
+      id="testimonials" data-nav="reservations" className="on-bone relative bg-paper py-24 sm:py-32 lg:py-40"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -29,9 +29,9 @@ export function Testimonials() {
     >
       <div className="container-x">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <SectionIntro index="07" eyebrow="Kind Words">
+          <SectionIntro index="VII" eyebrow="Kind Words">
             <h2 id="testimonials-title" className="mt-6 font-serif text-h3 text-forest">
-              What an evening here <span className="italic text-brass">feels like.</span>
+              What an evening here <span className="accent-word italic">feels like.</span>
             </h2>
           </SectionIntro>
           <Reveal>

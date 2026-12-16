@@ -3,7 +3,7 @@ import { photos, type Photo } from './images'
 /** Editorial copy for the page. Edit freely. */
 
 export const hero = {
-  eyebrow: 'Contemporary dining · Evenings from 6 pm',
+  eyebrow: 'By reservation only · Evenings from 6 pm',
   headline: ['Good Food.', 'Better Evenings.'],
   body: 'Where memorable flavours meet the warmth of good company. Make every evening worth remembering.',
 }
@@ -18,9 +18,9 @@ export const story = {
     'The room is lit low and the music is kept soft, so conversation can do the rest. Service is warm, unhurried and never in the way. Stay for one course or for five. Nobody will rush you.',
   ],
   pillars: [
-    { title: 'Seasonal', text: 'Menus that shift with what the markets bring in.' },
-    { title: 'Unhurried', text: 'One seating per table, so the evening is yours.' },
-    { title: 'Considered', text: 'Small producers, house-made breads and ferments.' },
+    { title: 'Forty seats', text: 'A small room on purpose, so every table has the kitchen’s full attention.' },
+    { title: 'One seating', text: 'Your table is yours for the night. We never turn it.' },
+    { title: 'Seasonal', text: 'Menus written around what the markets bring in that week.' },
   ],
 }
 

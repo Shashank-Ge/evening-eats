@@ -19,40 +19,40 @@ export function Contact() {
   const today = restaurantNow().day
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-paper py-24 sm:py-32 lg:py-40">
-      <div className="container-x">
-        <SectionIntro index="08" eyebrow="Find Us">
+    <section id="contact" aria-labelledby="contact-title" className="grain relative bg-forest py-24 sm:py-32 lg:py-40">
+      <div className="container-x relative z-10">
+        <SectionIntro index="VIII" eyebrow="Find Us" tone="dark">
           <SplitHeading
             id="contact-title"
             lines={['Come in from', 'the evening.']}
             italicLine={1}
-            className="mt-8 font-serif text-h1 font-normal text-forest [&_.italic]:text-brass"
+            className="mt-8 font-serif text-h1 font-light text-cream"
           />
         </SectionIntro>
 
         <div className="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-12 lg:gap-10">
           <div className="grid gap-12 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             <Reveal>
-              <h3 className="eyebrow text-brass">Address</h3>
-              <address className="mt-4 font-serif text-2xl not-italic leading-snug text-forest">
+              <h3 className="eyebrow text-brass-soft">Address</h3>
+              <address className="mt-4 font-serif text-2xl not-italic leading-snug text-cream">
                 {site.contact.addressLines.map((l) => (
                   <span key={l} className="block">{l}</span>
                 ))}
                 <span className="block">{site.contact.city}</span>
               </address>
-              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-dark mt-6">
+              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light mt-6">
                 <span>Get directions ↗</span>
               </a>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <h3 className="eyebrow text-brass">Contact</h3>
-              <ul className="mt-4 space-y-2 text-lg text-forest">
+              <h3 className="eyebrow text-brass-soft">Contact</h3>
+              <ul className="mt-4 space-y-2 text-lg text-cream">
                 <li><a href={site.contact.phoneHref} className="link-line">{site.contact.phoneDisplay}</a></li>
                 <li><a href={`mailto:${site.contact.email}`} className="link-line break-all">{site.contact.email}</a></li>
               </ul>
-              <h3 className="eyebrow mt-10 text-brass">Follow</h3>
-              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-forest">
+              <h3 className="eyebrow mt-10 text-brass-soft">Follow</h3>
+              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-cream">
                 {site.social.map((s) => (
                   <li key={s.label}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-line">{s.label} ↗</a>
@@ -62,22 +62,22 @@ export function Contact() {
             </Reveal>
 
             <Reveal delay={0.12} className="sm:col-span-2 lg:col-span-1">
-              <h3 className="eyebrow flex items-center gap-3 text-brass">
+              <h3 className="eyebrow flex items-center gap-3 text-brass-soft">
                 Opening hours
-                <span className={`inline-flex items-center gap-1.5 normal-case tracking-normal ${status.open ? 'text-veg' : 'text-stone'}`}>
-                  <span className={`size-1.5 rounded-full ${status.open ? 'bg-veg' : 'bg-brass'}`} />
+                <span className={`inline-flex items-center gap-1.5 normal-case tracking-normal ${status.open ? 'text-open' : 'text-cream/50'}`}>
+                  <span className={`size-1.5 rounded-full ${status.open ? 'bg-open' : 'bg-brass'}`} />
                   <span className="text-xs font-medium">{status.label}</span>
                 </span>
               </h3>
-              <dl className="mt-4 divide-y divide-forest/10 border-y border-forest/10">
+              <dl className="mt-4 divide-y divide-cream/10 border-y border-cream/10">
                 {week.map((d) => {
                   const h = hoursFor(d)
                   const isToday = d === today
                   return (
-                    <div key={d} className={`flex justify-between py-2.5 text-[0.95rem] ${isToday ? 'font-semibold text-forest' : 'text-ink/75'}`}>
+                    <div key={d} className={`flex justify-between py-2.5 text-[0.95rem] ${isToday ? 'font-semibold text-cream' : 'text-cream/65'}`}>
                       <dt>
                         {h.label}
-                        {isToday && <span className="ml-2 font-serif text-sm font-normal italic text-brass">today</span>}
+                        {isToday && <span className="ml-2 font-serif text-sm font-light italic text-brass-soft">today</span>}
                       </dt>
                       <dd className="tabular-nums">{formatRange(h)}</dd>
                     </div>
@@ -114,7 +114,7 @@ function MapPlaceholder() {
   return (
     <div className="grain absolute inset-0 text-cream">
       <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-        <rect width="800" height="600" fill="#1f3029" />
+        <rect width="800" height="600" fill="#0f1814" />
         <g stroke="#f3efe6" strokeOpacity="0.09" strokeWidth="1">
           {Array.from({ length: 16 }).map((_, i) => (
             <line key={`v${i}`} x1={i * 55} y1="0" x2={i * 55 - 120} y2="600" />
@@ -123,7 +123,7 @@ function MapPlaceholder() {
             <line key={`h${i}`} x1="0" y1={i * 56} x2="800" y2={i * 56 + 40} />
           ))}
         </g>
-        <path d="M-20 420 C 180 380, 300 460, 470 330 S 720 200, 820 240" fill="none" stroke="#5c2430" strokeOpacity="0.55" strokeWidth="26" />
+        <path d="M-20 420 C 180 380, 300 460, 470 330 S 720 200, 820 240" fill="none" stroke="#5a1f2b" strokeOpacity="0.55" strokeWidth="26" />
         <path d="M120 -20 L 360 640" stroke="#f3efe6" strokeOpacity="0.16" strokeWidth="10" />
         <path d="M-20 160 L 820 250" stroke="#f3efe6" strokeOpacity="0.16" strokeWidth="7" />
         <circle cx="402" cy="292" r="46" fill="#cdae6e" fillOpacity="0.18" />

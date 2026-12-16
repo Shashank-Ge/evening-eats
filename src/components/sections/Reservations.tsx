@@ -96,17 +96,17 @@ export function Reservations() {
     <section id="reservations" aria-labelledby="reservations-title" className="grain relative bg-forest py-24 text-cream sm:py-32 lg:py-40">
       <div className="container-x relative z-10 grid gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <SectionIntro index="06" eyebrow="Reservations" tone="dark">
+          <SectionIntro index="VI" eyebrow="Reservations" tone="dark">
             <SplitHeading
               id="reservations-title"
               lines={['Your table,', 'kept for the evening.']}
               italicLine={1}
-              className="mt-8 font-serif text-h2 font-normal [&_.italic]:text-brass-soft"
+              className="mt-8 font-serif text-h2 font-light"
             />
           </SectionIntro>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-md text-cream/75">
-              Book up to {site.booking.maxDaysAhead} days ahead for parties of {site.booking.minGuests} to {site.booking.maxGuests}. We hold tables for fifteen minutes past the booking time. {site.booking.largeGroupNote}
+              Tables are released {site.booking.maxDaysAhead} days ahead and tend to go quickly. We seat parties of {site.booking.minGuests} to {site.booking.maxGuests}. We hold tables for fifteen minutes past the booking time. {site.booking.largeGroupNote}
             </p>
           </Reveal>
 

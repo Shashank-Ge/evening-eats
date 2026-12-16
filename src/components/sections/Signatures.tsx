@@ -13,15 +13,15 @@ export function Signatures() {
   const dish = signatureDishes[active]
 
   return (
-    <section id="signatures" data-nav="menu" aria-labelledby="signatures-title" className="grain relative overflow-hidden bg-forest py-24 text-cream sm:py-32 lg:py-40">
+    <section id="signatures" data-nav="menu" aria-labelledby="signatures-title" className="grain relative overflow-hidden border-t border-brass-soft/10 bg-forest-deep py-24 text-cream sm:py-32 lg:py-40">
       <div className="container-x relative z-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <SectionIntro index="02" eyebrow="Signature Dishes" tone="dark" className="lg:col-span-7">
+          <SectionIntro index="II" eyebrow="Signature Dishes" tone="dark" className="lg:col-span-7">
             <SplitHeading
               id="signatures-title"
               lines={['The plates', 'we are known for.']}
               italicLine={1}
-              className="mt-8 font-serif text-h1 font-normal [&_.italic]:text-brass-soft"
+              className="mt-8 font-serif text-h1 font-light"
             />
           </SectionIntro>
           <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-9">

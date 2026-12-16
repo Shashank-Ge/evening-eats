@@ -24,7 +24,7 @@ export function Header() {
       </a>
       <header
         className={`fixed inset-x-0 top-0 z-50 text-cream transition-[background-color,box-shadow] duration-500 ease-editorial ${
-          scrolled ? 'bg-forest/95 shadow-[0_1px_0_rgb(243_239_230/0.08)] backdrop-blur-sm' : 'bg-transparent'
+          scrolled ? 'bg-forest-deep/92 shadow-[0_1px_0_rgb(201_169_106/0.18)] backdrop-blur-md' : 'bg-transparent'
         }`}
       >
         <DemoBar />

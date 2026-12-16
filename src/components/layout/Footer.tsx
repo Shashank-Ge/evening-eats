@@ -13,7 +13,7 @@ export function Footer() {
         <div className="grid gap-14 border-b border-cream/10 pb-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <p className="font-serif text-h2 leading-tight">
-              Stay for <span className="italic text-brass-soft">dessert.</span>
+              Stay for <span className="accent-word italic">dessert.</span>
             </p>
             <p className="mt-4 max-w-sm text-cream/65">
               A short letter each season: new menus, special evenings and the occasional recipe. No more than four a year.

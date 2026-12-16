@@ -3,7 +3,7 @@
   "short_name": "Evening Eats",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#1c2b24",
-  "theme_color": "#1c2b24",
+  "background_color": "#0a100d",
+  "theme_color": "#0a100d",
   "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
 }

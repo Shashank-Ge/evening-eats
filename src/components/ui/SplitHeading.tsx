@@ -33,7 +33,7 @@ export function SplitHeading({ lines, className = '', italicLine, as = 'h2', imm
               return (
                 <span key={wi} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
                   <motion.span
-                    className="inline-block"
+                    className={`inline-block ${italicLine === li ? 'accent-word pr-[0.06em]' : ''}`}
                     variants={{
                       hidden: { y: '105%' },
                       show: { y: '0%', transition: { duration: 1.05, ease, delay: delay + i * 0.07 } },
